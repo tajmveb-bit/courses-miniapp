@@ -26,6 +26,7 @@ export const PRODUCTS: Product[] = [
   { id: "code-health", label: "Код здоровья", price: 5000, kind: "section", section: "code-health", appPath: "/codes/health" },
   { id: "code-spiritual", label: "Код духовного пути", price: 5000, kind: "section", section: "code-spiritual", appPath: "/codes/spiritual" },
   { id: "forecast", label: "Полный прогноз", price: 15000, kind: "section", section: "forecast", appPath: "/matrix/forecast" },
+  { id: "number-check", label: "Проверка номера", price: 5000, kind: "section", section: "number-check", appPath: "/number-check" },
   { id: "qa5", label: "5 вопросов по раскладам", price: 3000, kind: "qa5" },
   { id: "consult", label: "Консультация с Анастасией (60 мин)", price: 50000, kind: "consult" },
   { id: "money-number", label: "Матрица судьбы + денежный номер", price: 150000, kind: "consult" },

@@ -22,6 +22,7 @@ const PRODUCT_IDS = [
   "code-relationships",
   "code-health",
   "code-spiritual",
+  "number-check",
   "forecast",
   "qa5",
   "consult",
