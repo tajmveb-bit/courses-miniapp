@@ -5,7 +5,6 @@ import { notFound, useParams } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import BackButton from "@/components/BackButton";
 import DateInput from "@/components/matrix/DateInput";
-import UnlockGate from "@/components/matrix/UnlockGate";
 import { calculateMatrix, type MatrixResult } from "@/lib/matrix";
 import { getArcanaEnergy } from "@/data/matrixArcana";
 import { getCodeConfig } from "@/data/matrixCodes";
@@ -82,31 +81,29 @@ export default function CodePage() {
             </div>
           </div>
 
-          <UnlockGate section={config.section} title={config.title} price="5 000 ₸" description="Полная расшифровка">
-            {energy && (
-              <div className="rounded-4xl bg-white shadow-soft p-6 flex flex-col gap-4">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">Таланты</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{energy.talents}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">В минусе</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{energy.pastLife}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">Как пройти программу</p>
-                  <ul className="mt-1.5 flex flex-col gap-1.5">
-                    {energy.steps.map((step, i) => (
-                      <li key={i} className="text-sm leading-relaxed text-ink-soft flex gap-2">
-                        <span className="text-beige-dark">•</span>
-                        {step}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          {energy && (
+            <div className="rounded-4xl bg-white shadow-soft p-6 flex flex-col gap-4">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">Таланты</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{energy.talents}</p>
               </div>
-            )}
-          </UnlockGate>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">В минусе</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{energy.pastLife}</p>
+              </div>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">Как пройти программу</p>
+                <ul className="mt-1.5 flex flex-col gap-1.5">
+                  {energy.steps.map((step, i) => (
+                    <li key={i} className="text-sm leading-relaxed text-ink-soft flex gap-2">
+                      <span className="text-beige-dark">•</span>
+                      {step}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </main>
