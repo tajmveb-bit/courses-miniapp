@@ -162,9 +162,9 @@ header p{margin:0 auto;max-width:520px;color:var(--mute);font-style:italic;font-
 .tags span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--gold)}
 .sig{text-align:center;margin-top:22px;color:var(--mute);font-size:16px}
 .sig .cz{display:inline;color:var(--gold);font-size:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);padding:10px 20px;border-radius:999px;background:var(--gold);color:#15110e;font-weight:700;z-index:9;transition:transform .4s}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,240px);padding:10px 20px;border-radius:999px;background:var(--gold);color:#15110e;font-weight:700;z-index:9;transition:transform .4s}
 .toast.on{transform:translate(-50%,0)}
-footer{position:relative;z-index:1;text-align:center;padding:0 16px 30px;color:var(--mute);font-size:16px}
+footer{position:relative;z-index:1;text-align:center;padding:0 16px calc(120px + env(safe-area-inset-bottom));color:var(--mute);font-size:16px}
 footer .cz{color:var(--gold)}
 .pos .body{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px}
 .pos h5{margin:16px 0 6px;font-size:20px;font-style:italic;font-weight:700;color:var(--flame)}

@@ -1,81 +1,65 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import BackButton from "@/components/BackButton";
-import UnlockGate from "@/components/matrix/UnlockGate";
 import { useMatrixUnlock } from "@/lib/matrixUnlock";
+import { hapticImpact, hapticNotification, openExternalLink, requestBotAccess } from "@/lib/telegram";
 
-const SPREADS = [
-  { title: "Мой 2027 год", text: "7 карт · главная энергия, деньги, любовь, совет" },
-  { title: "Моя новая версия", text: "5 карт · какой я могу стать" },
-  { title: "Что пора отпустить", text: "5 карт · завершение и новая дверь" },
-  { title: "Магическое обновление", text: "5 карт · энергия, очищение, практика" },
-  { title: "Новогоднее чудо", text: "4 карты · чудо и исполнение желаний" },
-  { title: "Между прошлым и будущим", text: "5 карт · уроки уходящего года" },
-];
+const WHATSAPP_URL = "https://wa.me/77053173717";
 
+// Both screens keep the standalone CIPHER design, so they're static pages in an iframe:
+// intro.html sells access, app.html holds the spreads. The intro has no logic of its own — it
+// posts messages here, and this page talks to the bot and checks codes like UnlockGate does.
 export default function TarotPage() {
-  const { unlocked } = useMatrixUnlock("tarot");
+  const { unlocked, checking, error, tryUnlock } = useMatrixUnlock("tarot");
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  // Wait for the saved unlock to be read, otherwise buyers see the sales screen flash first.
+  const [ready, setReady] = useState(false);
 
-  if (unlocked) {
-    return (
-      <main className="bg-[#15110e] pt-safe-t">
-        {/* A bar of its own, not a floating button: that one would cover the cards and text on scroll. */}
-        <div className="flex h-[60px] items-center gap-3 px-5">
-          <BackButton fallbackHref="/more" />
-          <h1 className="text-base font-semibold text-[#fbf4e6]">Таро-расклады</h1>
-        </div>
-        <iframe
-          src="/tarot/app.html"
-          title="Таро-расклады"
-          allow="clipboard-write"
-          className="block w-full border-0"
-          style={{ height: "calc(100vh - 148px - env(safe-area-inset-top) - env(safe-area-inset-bottom))" }}
-        />
-      </main>
-    );
-  }
+  useEffect(() => setReady(true), []);
+
+  useEffect(() => {
+    const onMessage = async (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.source !== frameRef.current?.contentWindow) return;
+      if (e.data?.type === "tarot:buy") {
+        hapticImpact("light");
+        requestBotAccess("tarot");
+      } else if (e.data?.type === "tarot:whatsapp") {
+        openExternalLink(WHATSAPP_URL);
+      } else if (e.data?.type === "tarot:code" && typeof e.data.code === "string") {
+        const ok = await tryUnlock(e.data.code);
+        hapticNotification(ok ? "success" : "error");
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [tryUnlock]);
+
+  useEffect(() => {
+    frameRef.current?.contentWindow?.postMessage({ type: "tarot:state", checking, error }, window.location.origin);
+  }, [checking, error]);
+
+  const src = unlocked ? "/tarot/app.html" : "/tarot/intro.html";
 
   return (
-    <main className="pt-safe-t pb-10">
-      <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
+    <main className="fixed inset-0 mx-auto flex max-w-md flex-col bg-[#15110e] pt-safe-t">
+      {/* A bar of its own, not a floating button: that one would cover the cards and text on scroll. */}
+      <div className="flex h-[60px] flex-shrink-0 items-center gap-3 px-5">
         <BackButton fallbackHref="/more" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Таро-расклады</h1>
+        <h1 className="text-base font-semibold text-[#fbf4e6]">Таро-расклады</h1>
       </div>
-
-      <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
-        <div className="rounded-4xl bg-white shadow-soft p-6">
-          <h2 className="text-lg font-semibold text-ink">Каким будет твой 2027 год?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            Карты выпадают из полной колоды в 78 арканов, а значение каждой — из авторских материалов
-            Анастасии Гафке. Расклады можно делать снова и снова.
-          </p>
-          <ol className="mt-4 flex flex-col gap-3">
-            {SPREADS.map(({ title, text }, i) => (
-              <li key={title} className="flex items-center gap-3">
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-beige-light text-sm font-semibold text-beige-dark">
-                  {i + 1}
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink leading-snug">{title}</p>
-                  <p className="text-xs text-ink-soft">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
-      <div className="px-5 mt-4 animate-fade-up [animation-delay:100ms] opacity-0">
-        <UnlockGate
-          section="tarot"
-          title="Все 6 раскладов"
-          price="8 888 ₸"
-          description="Полное толкование каждой карты и общее резюме расклада"
+      {ready && (
+        // Keyed so that unlocking mounts a new frame: changing src would add a history entry
+        // and break the back button.
+        <iframe
+          key={src}
+          ref={frameRef}
+          src={src}
+          title="Таро-расклады"
+          allow="clipboard-write"
+          className="block min-h-0 w-full flex-1 border-0"
         />
-        <p className="mt-4 px-2 text-center text-xs leading-relaxed text-ink-soft">
-          Расклад Таро — инструмент для размышления, а не гарантированное предсказание.
-        </p>
-      </div>
+      )}
     </main>
   );
 }
