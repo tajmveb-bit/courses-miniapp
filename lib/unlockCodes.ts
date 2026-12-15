@@ -1,4 +1,5 @@
 import { redis } from "@/lib/redis";
+import { isLegacyTarotCode } from "@/lib/tarotCodes";
 
 export const SECTIONS = [
   "matrix",
@@ -7,6 +8,7 @@ export const SECTIONS = [
   "spiritual-sphere",
   "relationships",
   "compatibility",
+  "tarot",
 ] as const;
 
 export type Section = (typeof SECTIONS)[number];
@@ -18,6 +20,7 @@ export const SECTION_LABELS: Record<Section, string> = {
   "spiritual-sphere": "Сфера духовности",
   relationships: "Сфера отношений",
   compatibility: "Совместимость",
+  tarot: "Таро-расклады",
 };
 
 export function isSection(value: string): value is Section {
@@ -70,6 +73,7 @@ export async function generateSingleCode(section: Section): Promise<IssuedCode> 
 export async function redeemCode(rawCode: string, section: Section): Promise<boolean> {
   const code = rawCode.trim().toUpperCase();
   if (!code) return false;
+  if (section === "tarot" && isLegacyTarotCode(code)) return true;
   const storedSection = await redis.get(`code:${code}`);
   if (storedSection !== section) return false;
   const result = await redis.setNx(`used:${code}`, "1");

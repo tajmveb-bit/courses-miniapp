@@ -18,6 +18,7 @@ const PRODUCT_IDS = [
   "relationships",
   "compatibility",
   "forecast",
+  "tarot",
   "qa5",
   "consult",
   "money-number",

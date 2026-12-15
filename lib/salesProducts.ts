@@ -21,6 +21,7 @@ export const PRODUCTS: Product[] = [
   { id: "relationships", label: "Сфера отношений", price: 5000, kind: "section", section: "relationships", appPath: "/matrix/relationships" },
   { id: "compatibility", label: "Совместимость", price: 5000, kind: "section", section: "compatibility", appPath: "/matrix/compatibility" },
   { id: "forecast", label: "Полный прогноз", price: 15000, kind: "section", section: "forecast", appPath: "/matrix/forecast" },
+  { id: "tarot", label: "Таро: 6 раскладов на 2027 год", price: 8888, kind: "section", section: "tarot", appPath: "/tarot" },
   { id: "qa5", label: "5 вопросов по раскладам", price: 3000, kind: "qa5" },
   { id: "consult", label: "Консультация с Анастасией (60 мин)", price: 50000, kind: "consult" },
   { id: "money-number", label: "Матрица судьбы + денежный номер", price: 150000, kind: "consult" },
@@ -30,4 +31,7 @@ export function getProduct(id: string): Product | undefined {
   return PRODUCTS.find((p) => p.id === id);
 }
 
-export const SECTION_PRODUCTS = PRODUCTS.filter((p) => p.kind === "section" && p.id !== "forecast");
+// Matrix sections only — the forecast and the tarot spreads have their own buttons in the bot menu.
+export const SECTION_PRODUCTS = PRODUCTS.filter(
+  (p) => p.kind === "section" && p.id !== "forecast" && p.id !== "tarot"
+);
