@@ -38,6 +38,17 @@ function randomCode(length = 8): string {
   return out;
 }
 
+// Short names for the admin bot's /key_<name> commands: Telegram commands can't contain "-".
+export const SECTION_COMMANDS: Record<Section, string> = {
+  tarot: "tarot",
+  matrix: "matrix",
+  forecast: "forecast",
+  "karmic-knots": "karmic",
+  "spiritual-sphere": "spiritual",
+  relationships: "relationships",
+  compatibility: "compatibility",
+};
+
 export interface IssuedCode {
   section: Section;
   label: string;

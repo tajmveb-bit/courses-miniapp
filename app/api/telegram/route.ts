@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendTelegramMessage } from "@/lib/notifyAdmin";
-import { generateCodeBatch } from "@/lib/unlockCodes";
+import {
+  generateCodeBatch,
+  generateSingleCode,
+  SECTIONS,
+  SECTION_COMMANDS,
+  SECTION_LABELS,
+  type Section,
+} from "@/lib/unlockCodes";
 import { recordUser, listUsers } from "@/lib/botUsers";
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -18,6 +25,21 @@ interface TelegramUpdate {
     chat: { id: number; username?: string; first_name?: string; last_name?: string };
     text?: string;
   };
+}
+
+// /newcode used to send one code for every section at once, and it was hard to tell which one
+// to give the client. Now it's a menu: the admin taps the section and gets exactly one key.
+// Plain /key_… commands rather than inline buttons, since this bot's webhook only handles messages.
+function keyMenuText(): string {
+  const lines = (Object.keys(SECTION_COMMANDS) as Section[]).map(
+    (s) => `/key_${SECTION_COMMANDS[s]} — ${SECTION_LABELS[s]}`
+  );
+  return `🔑 Какой ключ нужен клиенту? Нажмите на раздел:\n\n${lines.join("\n")}\n\n/key_all — весь набор (по ключу на каждый раздел)`;
+}
+
+function sectionFromCommand(text: string): Section | null {
+  const name = text.slice("/key_".length).split("@")[0];
+  return SECTIONS.find((s) => SECTION_COMMANDS[s] === name) ?? null;
 }
 
 function isAdmin(chatId: number): boolean {
@@ -58,12 +80,41 @@ export async function POST(req: NextRequest) {
     if (!isAdmin(chatId)) {
       return NextResponse.json({ ok: true });
     }
+    await sendTelegramMessage(chatId, keyMenuText());
+    return NextResponse.json({ ok: true });
+  }
+
+  if (chatId && text === "/key_all") {
+    if (!isAdmin(chatId)) {
+      return NextResponse.json({ ok: true });
+    }
     try {
       const batch = await generateCodeBatch();
-      const lines = batch.map((item) => `${item.label}: ${item.code}`).join("\n");
+      const lines = batch.map((item) => `<b>${item.label}</b>\n<code>${item.code}</code>`).join("\n\n");
       await sendTelegramMessage(
         chatId,
-        `🔑 Новый набор кодов для клиента:\n\n${lines}\n\nКаждый код одноразовый и открывает только свой раздел. Отправьте клиенту нужные коды в WhatsApp.`
+        `🔑 Весь набор ключей:\n\n${lines}\n\nКаждый ключ одноразовый и открывает только раздел, под которым написан. Нажмите на ключ, чтобы скопировать.`
+      );
+    } catch {
+      await sendTelegramMessage(chatId, "Не удалось создать коды — проверьте настройку базы данных (Upstash).");
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  if (chatId && text?.startsWith("/key_")) {
+    if (!isAdmin(chatId)) {
+      return NextResponse.json({ ok: true });
+    }
+    const section = sectionFromCommand(text);
+    if (!section) {
+      await sendTelegramMessage(chatId, keyMenuText());
+      return NextResponse.json({ ok: true });
+    }
+    try {
+      const issued = await generateSingleCode(section);
+      await sendTelegramMessage(
+        chatId,
+        `🔑 Ключ для раздела <b>«${issued.label}»</b>\n\n<code>${issued.code}</code>\n↑ нажмите, чтобы скопировать\n\nОдноразовый, открывает только этот раздел. Клиент вводит его в приложении: раздел «${issued.label}» → поле «Код доступа».\n\nНужен ключ для другого раздела — /newcode`
       );
     } catch {
       await sendTelegramMessage(chatId, "Не удалось создать коды — проверьте настройку базы данных (Upstash).");
