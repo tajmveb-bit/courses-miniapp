@@ -38,16 +38,17 @@ function randomCode(length = 8): string {
   return out;
 }
 
-// Short names for the admin bot's /key_<name> commands: Telegram commands can't contain "-".
-export const SECTION_COMMANDS: Record<Section, string> = {
-  tarot: "tarot",
-  matrix: "matrix",
-  forecast: "forecast",
-  "karmic-knots": "karmic",
-  "spiritual-sphere": "spiritual",
-  relationships: "relationships",
-  compatibility: "compatibility",
-};
+// The tarot spreads are sold separately (4888₸), so their key never comes in the /newcode set
+// for the app's sections — it's issued on its own with /tarot.
+const BATCH_SECTIONS = SECTIONS.filter((s) => s !== "tarot");
+
+// Tarot keys are shown as TARO-XXXXXXXX, like the keys from the CIPHER page, so they can't be
+// mixed up with the others. Only the part after the prefix is stored.
+const TAROT_PREFIX = "TARO-";
+
+function displayCode(section: Section, code: string): string {
+  return section === "tarot" ? `${TAROT_PREFIX}${code}` : code;
+}
 
 export interface IssuedCode {
   section: Section;
@@ -59,7 +60,7 @@ export interface IssuedCode {
 // tied to nothing but their own redemption — nobody else's code unlocks the same section twice.
 export async function generateCodeBatch(): Promise<IssuedCode[]> {
   const results: IssuedCode[] = [];
-  for (const section of SECTIONS) {
+  for (const section of BATCH_SECTIONS) {
     let code = randomCode();
     while (await redis.get(`code:${code}`)) {
       code = randomCode();
@@ -78,13 +79,14 @@ export async function generateSingleCode(section: Section): Promise<IssuedCode> 
     code = randomCode();
   }
   await redis.set(`code:${code}`, section);
-  return { section, label: SECTION_LABELS[section], code };
+  return { section, label: SECTION_LABELS[section], code: displayCode(section, code) };
 }
 
 export async function redeemCode(rawCode: string, section: Section): Promise<boolean> {
-  const code = rawCode.trim().toUpperCase();
+  if (section === "tarot" && isLegacyTarotCode(rawCode)) return true;
+  // CODE_CHARS has no "O", so a stored code can never itself start with "TARO".
+  const code = rawCode.trim().toUpperCase().replace(/^TARO-?/, "");
   if (!code) return false;
-  if (section === "tarot" && isLegacyTarotCode(code)) return true;
   const storedSection = await redis.get(`code:${code}`);
   if (storedSection !== section) return false;
   const result = await redis.setNx(`used:${code}`, "1");

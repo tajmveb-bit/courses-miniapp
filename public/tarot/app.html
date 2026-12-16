@@ -160,6 +160,11 @@ header p{margin:0 auto;max-width:520px;color:var(--mute);font-style:italic;font-
 .res .adv{margin-top:20px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(220,188,130,.08);border-radius:0 12px 12px 0;font-size:19px;font-style:italic}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
 .tags span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--gold)}
+.pos .ai p{margin:8px 0 0}
+.wait{color:var(--mute);font-style:italic;animation:blink 2s ease-in-out infinite}
+.intro{margin-top:14px;font-size:20px;text-align:center}
+.intro p{margin:8px 0 0}
+.res [hidden]{display:none}
 .sig{text-align:center;margin-top:22px;color:var(--mute);font-size:16px}
 .sig .cz{display:inline;color:var(--gold);font-size:14px}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,240px);padding:10px 20px;border-radius:999px;background:var(--gold);color:#15110e;font-weight:700;z-index:9;transition:transform .4s}
@@ -350,7 +355,7 @@ $("flies").innerHTML=FL.map((f,k)=>{const near=f[2]>=20;return '<div class="fly"
 let cur=null,ci=0,drawn=[],opened=0;
 $("list").innerHTML=SPREADS.map((s,i)=>'<button class="sp" data-i="'+i+'" style="animation-delay:'+(i*0.09)+'s"><span class="n">'+(i+1)+'</span><span><h2>'+s.t+'</h2><small>'+s.d+'</small></span></button>').join("");
 $("list").addEventListener("click",e=>{const b=e.target.closest(".sp");if(b)openSpread(+b.dataset.i)});
-$("back").addEventListener("click",()=>{$("spread").style.display="none";$("home").style.display="";scrollTo({top:0,behavior:"smooth"})});
+$("back").addEventListener("click",()=>{stopAI();$("spread").style.display="none";$("home").style.display="";scrollTo({top:0,behavior:"smooth"})});
 
 function openSpread(i){
   ci=i;cur=SPREADS[i];drawn=[];opened=0;
@@ -375,6 +380,7 @@ $("acts").addEventListener("click",e=>{
 });
 
 function shuffle(){
+  stopAI();
   $("read").style.display="none";$("read").innerHTML="";opened=0;
   drawTable();burst=1;
   const t=$("table");const d=document.createElement("div");d.className="deck";
@@ -414,7 +420,8 @@ function advOf(x){const l=lexOf(x);if(l&&l.adv)return l.adv.replace(/\.?$/,".");
 function ul(a){return '<ul>'+a.map(s=>s.startsWith("§")?'<li class="lab">'+esc(s.slice(1))+'</li>':'<li>'+esc(s)+'</li>').join("")+'</ul>'}
 function bullets(a,n){const head=[];let real=0,i=0;for(;i<a.length&&real<n;i++){head.push(a[i]);if(!a[i].startsWith("§"))real++}
   const rest=a.slice(i);return ul(head)+(rest.length?'<details><summary>Читать полностью ('+rest.filter(s=>!s.startsWith("§")).length+')</summary>'+ul(rest)+'</details>':'')}
-function posHTML(x,k){const c=x.c,l=lexOf(x),area=c.maj?"Старший аркан — событие и урок крупного масштаба":"Сфера "+AREA[c.suit]+" ("+SUITS[c.suit].a+")";
+/* карточка позиции: ai=true — рассказ ИИ, а материалы о карте убраны в раскрывающийся блок */
+function posHTML(x,k,ai){const c=x.c,l=lexOf(x),area=c.maj?"Старший аркан — событие и урок крупного масштаба":"Сфера "+AREA[c.suit]+" ("+SUITS[c.suit].a+")";
   let b='';
   if(l){
     b+='<h5>Смысл карты</h5><p>'+esc(l.d)+'</p>'+(l.in?'<p>'+esc(l.in)+'</p>':'');
@@ -426,7 +433,7 @@ function posHTML(x,k){const c=x.c,l=lexOf(x),area=c.maj?"Старший арка
       b+='<details><summary>'+(x.rv?'Энергия в плюсе — к чему стремиться':'Энергия в минусе — чего остерегаться')+'</summary>'+ul(oth)+'</details>'}
   }else b+='<h5>Смысл карты</h5><p>'+esc(c.name)+' — придворная карта масти '+SUITS[c.suit].n+'. Она описывает либо конкретного человека в ситуации, либо твою собственную модель поведения в сфере '+AREA[c.suit]+'.</p>';
   b+='<div class="cadv"><b>Совет карты:</b> '+esc(advOf(x))+'</div><p class="k">'+area+'</p>';
-  return '<div class="pos" style="animation-delay:'+(0.15+k*0.12)+'s"><div class="mini'+(x.rv?' rv':'')+'">'+face(c,x.id)+'</div><div><div class="qq">'+(k+1)+'. '+cur.p[k][0]+'</div><h3>'+c.name+(x.rv?' <em>перевёрнутая</em>':'')+'</h3><p class="lead">'+mean(x)+'</p></div><div class="body">'+b+'</div></div>'}
+  return '<div class="pos" style="animation-delay:'+(0.15+k*0.12)+'s"><div class="mini'+(x.rv?' rv':'')+'">'+face(c,x.id)+'</div><div><div class="qq">'+(k+1)+'. '+cur.p[k][0]+'</div><h3>'+c.name+(x.rv?' <em>перевёрнутая</em>':'')+'</h3><p class="lead">'+mean(x)+'</p></div><div class="body">'+(ai?'<div class="ai" id="ai'+k+'"><p class="wait">Читаю карту…</p></div><details><summary>Подробнее о карте</summary>'+b+'</details>':b)+'</div></div>'}
 function mean(x){return x.rv?x.c.rv:x.c.up}
 function key(x){let t=mean(x).split(/[.;]/)[0].trim();if(x.c.name==="Девятка Кубков"&&!x.rv)t="исполнение желания и удовлетворение";return lc(t)}
 function lc(t){return t.charAt(0).toLowerCase()+t.slice(1)}
@@ -450,8 +457,72 @@ function analyze(){
   const story=drawn.map((x,k)=>STORY[ci][k].replace("%c",nm(x)).replace("%k",key(x)));
   return{g,adv,tags,story,last}
 }
+
+/* ---------- живое толкование ИИ (/api/tarot-reading); если оно недоступно — готовый текст ---------- */
+let aiText="",aiCtl=null;
+function stopAI(){if(aiCtl)aiCtl.abort();aiCtl=null;aiText=""}
+function paras(t){return t.split(/\n+/).map(s=>s.replace(/\*\*/g,"").trim()).filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join("")}
+function steps(t){return '<ol>'+t.split(/\n+/).map(s=>s.replace(/\*\*/g,"").replace(/^\s*(\d+[.)]|[-—•])\s*/,"").trim()).filter(Boolean).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>'}
+function parseAI(t,done){
+  const r={intro:"",pos:[],mid:"",sum:"",adv:"",end:"",heads:0},lines=t.split("\n");
+  if(!done&&/^\s*#/.test(lines[lines.length-1]))lines.pop(); /* заголовок ещё не дописан */
+  let put=s=>{r.intro+=s};
+  for(const l of lines){
+    const h=l.match(/^\s*#+\s*(.+)$/);
+    if(!h){put(l+"\n");continue}
+    r.heads++;
+    const n=h[1].match(/^Позиция\s+(\d+)/i);
+    if(n){const k=n[1]-1;r.pos[k]="";put=s=>{r.pos[k]+=s}}
+    else{const f=/между картами/i.test(h[1])?"mid":/^Итог/i.test(h[1])?"sum":/^Совет/i.test(h[1])?"adv":"end";put=s=>{r[f]+=s}}
+  }
+  return r}
+function showAI(done){
+  const r=parseAI(aiText,done);
+  const set=(id,html)=>{const e=$(id);if(html&&e.innerHTML!==html)e.innerHTML=html;return !!html};
+  set("aiintro",paras(r.intro));
+  drawn.forEach((x,k)=>set("ai"+k,paras(r.pos[k]||"")));
+  for(const [f,fn] of [["mid",paras],["sum",paras],["adv",steps],["end",paras]])if(r[f].trim()){set("ai"+f,fn(r[f]));$("res").hidden=false;$("box"+f).hidden=false}
+  return r}
+async function readingAI(q){
+  stopAI();
+  const ctl=aiCtl=new AbortController();
+  $("read").innerHTML='<h3 class="sect">Что говорят карты</h3><div class="intro" id="aiintro"><p class="wait">Карты складываются в историю…</p></div>'+
+    drawn.map((x,k)=>posHTML(x,k,true)).join("")+
+    '<div class="res" id="res" hidden><span class="cz">CIPHER</span><h3>Общее резюме расклада</h3>'+
+    '<p style="text-align:center;color:var(--mute);font-style:italic">«'+cur.t+'»'+(q?' · вопрос: '+esc(q):'')+'</p>'+
+    '<div id="boxmid" hidden><h4>Что происходит между картами</h4><div id="aimid"></div></div>'+
+    '<div id="boxsum" hidden><h4>Итог</h4><div id="aisum"></div></div>'+
+    '<div id="boxadv" hidden><h4>Совет карт</h4><div id="aiadv"></div></div>'+
+    '<div id="boxend" class="adv" hidden><div id="aiend"></div></div>'+
+    '<p class="sig">Толкование описывает тенденции и подсказки, а не гарантированный исход.<br>Расклад сделан в <span class="cz">CIPHER</span> · Анастасия Гафке</p></div>';
+  $("read").style.display="block";$("hint").textContent="";
+  $("acts").innerHTML='<button class="ghost" id="again">Разложить заново</button>';
+  $("read").scrollIntoView({behavior:"smooth",block:"start"});
+  let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),30000)};
+  try{
+    alive();
+    const res=await fetch("/api/tarot-reading",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,
+      body:JSON.stringify({spread:ci,question:q,cards:drawn.map(x=>({id:x.id,rv:x.rv}))})});
+    if(!res.ok)throw new Error("status "+res.status);
+    const rd=res.body.getReader(),dec=new TextDecoder();
+    for(;;){const {done,value}=await rd.read();if(aiCtl!==ctl)return true;if(done)break;alive();aiText+=dec.decode(value,{stream:true});showAI(false)}
+    const r=showAI(true);
+    if(!r.heads&&aiText.trim())$("read").innerHTML='<div class="res" id="res">'+paras(aiText)+'</div>'; /* ответ-забота без расклада */
+    else if(!r.sum.trim()||drawn.some((x,k)=>!(r.pos[k]||"").trim()))throw new Error("incomplete");
+    return true;
+  }catch(e){
+    if(aiCtl!==ctl)return true; /* человек уже ушёл или раскладывает заново */
+    aiText="";aiCtl=null;return false;
+  }finally{clearTimeout(timer)}
+}
+function doneActs(){$("acts").innerHTML='<button class="gbtn" id="tores">Читать общее резюме</button><button class="ghost" id="again">Разложить заново</button><button class="ghost" id="copy">Скопировать резюме</button>'}
 async function reading(){
+  const started=drawn;
   await lexP;
+  if(drawn!==started)return;
+  const ok=await readingAI($("question").value.trim());
+  if(drawn!==started)return;
+  if(ok){if(aiText)doneActs();return}
   const q=$("question").value.trim(),a=analyze();
   let h='<h3 class="sect">Карты по позициям</h3>';
   h+=drawn.map((x,k)=>posHTML(x,k)).join("");
@@ -466,12 +537,12 @@ async function reading(){
     '<p class="sig">Толкование описывает тенденции и подсказки, а не гарантированный исход.<br>Расклад сделан в <span class="cz">CIPHER</span> · Анастасия Гафке</p></div>';
   $("read").innerHTML=h;$("read").style.display="block";
   $("hint").textContent="";
-  $("acts").innerHTML='<button class="gbtn" id="tores">Читать общее резюме</button><button class="ghost" id="again">Разложить заново</button><button class="ghost" id="copy">Скопировать резюме</button>';
-  $("read").scrollIntoView({behavior:"smooth",block:"start"});
+  doneActs();
 }
 function copy(){
   const q=$("question").value.trim(),a=analyze();
-  const t="CIPHER · "+cur.t+(q?"\nВопрос: "+q:"")+"\n\n"+drawn.map((x,k)=>(k+1)+". "+cur.p[k][0]+"\n"+nm(x)+" — "+mean(x)+"\nСовет карты: "+advOf(x)).join("\n\n")+
+  const head="CIPHER · "+cur.t+(q?"\nВопрос: "+q:"")+"\n\n";
+  const t=aiText?head+aiText.replace(/^\s*#+\s*/gm,"").replace(/\*\*/g,"").trim()+"\n\nCipher · Анастасия Гафке":head+drawn.map((x,k)=>(k+1)+". "+cur.p[k][0]+"\n"+nm(x)+" — "+mean(x)+"\nСовет карты: "+advOf(x)).join("\n\n")+
    "\n\nОБЩЕЕ РЕЗЮМЕ\n"+a.story.join(" ")+"\n\n"+a.g.join(" ")+"\n\nГлавный совет: "+a.adv+"\n\nCipher · Анастасия Гафке";
   navigator.clipboard.writeText(t).then(()=>{$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1600)}).catch(()=>{});
 }

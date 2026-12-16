@@ -26,6 +26,12 @@ export const redis = {
   // Atomically sets the key only if it doesn't already exist — returns "OK" on first
   // success, null if the key was already set (used to enforce single-use codes).
   setNx: (key: string, value: string) => command(["SET", key, value, "NX"]) as Promise<"OK" | null>,
+  // Counter that disappears after ttlSeconds — used for daily limits.
+  incrWithTtl: async (key: string, ttlSeconds: number) => {
+    const count = (await command(["INCR", key])) as number;
+    if (count === 1) await command(["EXPIRE", key, ttlSeconds]);
+    return count;
+  },
   sadd: (key: string, member: string) => command(["SADD", key, member]),
   smembers: (key: string) => command(["SMEMBERS", key]) as Promise<string[]>,
 };
