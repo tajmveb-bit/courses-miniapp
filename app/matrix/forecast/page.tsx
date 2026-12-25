@@ -113,6 +113,7 @@ export default function ForecastPage() {
             </div>
 
             <button
+            data-burst
               type="button"
               disabled={!parsedBirth}
               onClick={handleCalculate}

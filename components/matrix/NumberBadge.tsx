@@ -19,6 +19,7 @@ export default function NumberBadge({ value, label, size = "md", onClick }: Numb
   return (
     <button
       type="button"
+      data-burst
       onClick={() => {
         hapticSelection();
         onClick?.();

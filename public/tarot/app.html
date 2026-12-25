@@ -76,6 +76,7 @@ header p{margin:0 auto;max-width:520px;color:var(--mute);font-style:italic;font-
 .note{margin:22px auto 0;text-align:center;color:var(--mute);font-size:16px;font-style:italic;max-width:560px}
 </style>
 <section id="home">
+  <div class="w3" data-w="tarot" style="height:300px;margin:-14px 0 6px" aria-hidden="true"></div>
   <div class="list" id="list"></div>
   <p class="note">Cipher · Анастасия Гафке<br>Расклад Таро — инструмент для размышления и подсказка, а не гарантированное предсказание.</p>
 </section>
@@ -568,5 +569,14 @@ let lastW=innerWidth;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW
 size();requestAnimationFrame(sky);
 }
 </script>
+<style>
+/* 3D scene of the Cipher app (/cipher/world.js): between the background layer and the content. */
+body>#world{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+body>#sky{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+main,footer{z-index:2!important}
+.w3{width:100%;pointer-events:none}
+</style>
+<script src="/cipher/three.min.js" defer></script>
+<script src="/cipher/world.js" defer></script>
 </body>
 </html>

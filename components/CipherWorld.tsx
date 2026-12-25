@@ -32,6 +32,15 @@ export default function CipherWorld() {
       });
     if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 1500 });
     else setTimeout(run, 300);
+
+    // Gold sparks on tap for anything marked data-burst, as on the prototype's buttons and star.
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.("[data-burst]");
+      const burst = (window as unknown as { burst?: (el: Element) => void }).burst;
+      if (el && burst && !(el as HTMLButtonElement).disabled) burst(el);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
   return null;
 }

@@ -18,6 +18,15 @@ export default function TarotPage() {
 
   useEffect(() => setReady(true), []);
 
+  // The tarot pages run their own 3D scene inside the frame; the app's scene behind it would be
+  // hidden anyway, so it's paused while this page is open.
+  useEffect(() => {
+    document.documentElement.dataset.world = "off";
+    return () => {
+      delete document.documentElement.dataset.world;
+    };
+  }, []);
+
   useEffect(() => {
     const onMessage = async (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== frameRef.current?.contentWindow) return;

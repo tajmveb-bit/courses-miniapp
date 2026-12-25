@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowRight, Zap, FileText } from "lucide-react";
 import BackButton from "@/components/BackButton";
+import Scene3D from "@/components/Scene3D";
 import {
   calculateConsciousnessNumber,
   getConsciousnessNumber,
@@ -45,6 +46,8 @@ export default function NeuroPage() {
         <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Нейронастройка</h1>
       </div>
 
+      <Scene3D mode={"core"} className="mt-1" />
+
       <div className="px-5 mt-4 animate-fade-up [animation-delay:40ms] opacity-0">
         <button
           type="button"
@@ -81,6 +84,7 @@ export default function NeuroPage() {
             <p className="text-sm text-ink-soft">День рождения</p>
           </div>
           <button
+            data-burst
             type="button"
             disabled={!canCalculate}
             onClick={handleCalculate}

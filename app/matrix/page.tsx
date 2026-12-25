@@ -80,8 +80,15 @@ export default function MatrixPage() {
     const calculated = calculateMatrix(dateInput);
     if (!calculated) return;
     hapticImpact("medium");
-    setResult(calculated);
-    saveBirthDate(dateInput);
+    const reveal = () => {
+      setResult(calculated);
+      saveBirthDate(dateInput);
+    };
+    // "Твоя звезда рождается": the prototype's 3-second star birth before the result, when the
+    // 3D scene has loaded (public/cipher/world.js); otherwise the result shows straight away.
+    const ritual = (window as unknown as { ritual?: (done: () => void) => void }).ritual;
+    if (ritual) ritual(reveal);
+    else reveal();
   };
 
   const selectedEnergy = selectedEnergyId ? getArcanaEnergy(selectedEnergyId) ?? null : null;
@@ -117,6 +124,7 @@ export default function MatrixPage() {
             <DateInput value={dateInput} onChange={setDateInput} />
           </div>
           <button
+            data-burst
             type="button"
             disabled={dateInput.length !== 10}
             onClick={handleCalculate}
@@ -400,6 +408,7 @@ export default function MatrixPage() {
           {!unlocked && (
             <div ref={unlockCtaRef} className="px-5 mt-6 animate-fade-up [animation-delay:280ms] opacity-0">
               <UnlockGate
+                scene={false}
                 section="matrix"
                 title="Полный разбор матрицы"
                 description="Расшифровка 5 предназначений и роковой ошибки"

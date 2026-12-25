@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Lock, MessageCircle } from "lucide-react";
 import { useMatrixUnlock } from "@/lib/matrixUnlock";
 import type { Section } from "@/lib/unlockCodes";
+import Scene3D from "@/components/Scene3D";
 import { hapticImpact, hapticNotification, requestBotAccess } from "@/lib/telegram";
 
 interface UnlockGateProps {
@@ -12,6 +13,8 @@ interface UnlockGateProps {
   price?: string;
   description?: string;
   children?: React.ReactNode;
+  // Show the 3D object above the card; off where the page already has one (the matrix star).
+  scene?: boolean;
 }
 
 export default function UnlockGate({
@@ -20,6 +23,7 @@ export default function UnlockGate({
   price = "5 000 ₸",
   description = "Подробная расшифровка событий и график жизненной энергии доступны после оплаты",
   children = null,
+  scene = true,
 }: UnlockGateProps) {
   const { unlocked, checking, error, tryUnlock } = useMatrixUnlock(section);
   const [code, setCode] = useState("");
@@ -33,6 +37,8 @@ export default function UnlockGate({
   };
 
   return (
+    <>
+    {scene && <Scene3D mode="core" className="-mt-2 mb-2" />}
     <div className="rounded-4xl bg-glass shadow-soft p-6 text-center">
       <div className="float-soft mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-beige-light">
         <Lock className="w-6 h-6 text-beige-dark" strokeWidth={1.8} />
@@ -75,5 +81,6 @@ export default function UnlockGate({
         {error && <p className="text-xs text-red-500">{error}</p>}
       </form>
     </div>
+    </>
   );
 }

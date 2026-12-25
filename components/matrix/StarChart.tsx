@@ -191,6 +191,7 @@ export default function StarChart({ result, onSelectPoint }: StarChartProps) {
             animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
             transition={{ duration: 0.35, delay: getBadgeDelay(id), ease: "backOut" }}
             aria-label={`${value}`}
+            data-burst
             className={`tap-scale absolute z-10 flex items-center justify-center rounded-full font-semibold ${
               SIZE_CLASSES[size]
             } ${SHADOW_CLASSES[size]}`}

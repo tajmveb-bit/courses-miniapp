@@ -2,6 +2,7 @@
 
 import { MessageCircle, Smartphone } from "lucide-react";
 import BackButton from "@/components/BackButton";
+import Scene3D from "@/components/Scene3D";
 import { hapticImpact, requestBotAccess } from "@/lib/telegram";
 
 const POINTS = [
@@ -17,6 +18,8 @@ export default function MoneyNumberPage() {
         <BackButton fallbackHref="/more" />
         <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Денежный номер</h1>
       </div>
+
+      <Scene3D mode={"money"} className="mt-1" />
 
       <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
         <div className="rounded-4xl bg-glass shadow-soft p-6">

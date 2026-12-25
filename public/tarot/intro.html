@@ -58,6 +58,7 @@ section p{margin:8px 0 0}
 </style>
 <div class="hero">
   <div class="brand cz">CIPHER · ТАРО</div>
+  <div class="w3" data-w="tarot" style="height:280px;margin:6px 0 -6px" aria-hidden="true"></div>
   <h1><span class="cap">6 раскладов</span><span class="scr">которые стоит сделать каждому</span><span class="cap sm">до боя курантов</span></h1>
   <span class="q">Каким будет твой <b>2027</b> год?</span>
   <p class="t">Задай картам самые важные вопросы уходящего года — о любви, деньгах, себе и о том, что пора отпустить.</p>
@@ -204,5 +205,14 @@ addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||e.data.ty
   $("csend").disabled=e.data.checking;$("csend").textContent=e.data.checking?"Проверяю…":"Войти";$("cerr").textContent=e.data.error||""});
 }
 </script>
+<style>
+/* 3D scene of the Cipher app (/cipher/world.js): between the background layer and the content. */
+body>#world{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+body>#sky{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+main,footer{z-index:2!important}
+.w3{width:100%;pointer-events:none}
+</style>
+<script src="/cipher/three.min.js" defer></script>
+<script src="/cipher/world.js" defer></script>
 </body>
 </html>

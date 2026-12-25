@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { notFound, useParams } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import BackButton from "@/components/BackButton";
+import Scene3D from "@/components/Scene3D";
 import DateInput from "@/components/matrix/DateInput";
 import { calculateMatrix, type MatrixResult } from "@/lib/matrix";
 import { getArcanaEnergy } from "@/data/matrixArcana";
@@ -51,6 +52,8 @@ export default function CodePage() {
         <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">{config.title}</h1>
       </div>
 
+      <Scene3D mode={config.type === "money" ? "money" : "core"} className="mt-1" />
+
       <div className="px-5 mt-6 animate-fade-up [animation-delay:60ms] opacity-0">
         <div className="rounded-4xl bg-glass shadow-soft p-6">
           <p className="text-sm text-ink-soft leading-relaxed">{config.intro}</p>
@@ -58,6 +61,7 @@ export default function CodePage() {
             <DateInput value={dateInput} onChange={setDateInput} />
           </div>
           <button
+            data-burst
             type="button"
             disabled={dateInput.length !== 10}
             onClick={handleCalculate}

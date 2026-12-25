@@ -358,3 +358,50 @@ select {
   aspect-ratio: 372 / 342;
   pointer-events: none;
 }
+
+/* "Твоя звезда рождается" — full-screen star birth before the matrix result (world.js ritual). */
+#rit {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: radial-gradient(circle at 50% 45%, #4a2c0e, #0a0705 65%);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  transition: opacity 0.7s;
+  overflow: hidden;
+}
+#rit canvas {
+  width: min(94vw, 450px);
+  aspect-ratio: 372 / 342;
+  display: block;
+}
+#rit p {
+  font: 500 32px/1.2 "Cormorant Garamond", Georgia, serif;
+  color: #fff6e0;
+  margin-top: 20px;
+  animation: rise 1.2s both 0.3s;
+  position: relative;
+  z-index: 72;
+}
+#rit i {
+  position: fixed;
+  inset: 0;
+  background: #fffaf0;
+  opacity: 0;
+  transition: opacity 0.36s;
+  pointer-events: none;
+}
+#rit.fl i {
+  opacity: 1;
+}
+#rit.out {
+  opacity: 0;
+  pointer-events: none;
+}
+body.rit nav,
+body.rit main {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s;
+}

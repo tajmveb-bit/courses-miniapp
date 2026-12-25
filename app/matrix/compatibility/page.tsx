@@ -121,6 +121,7 @@ export default function CompatibilityPage() {
               <DateInput value={dateB} onChange={setDateB} label="Партнёр 2" />
             </div>
             <button
+            data-burst
               type="button"
               disabled={!parsedA || !parsedB}
               onClick={handleCalculate}
