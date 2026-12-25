@@ -24,12 +24,12 @@ export default function RulesPage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Правила клуба</h1>
+        <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Правила клуба</h1>
       </div>
 
       <div className="px-5 mt-5 flex flex-col gap-3 animate-fade-up [animation-delay:60ms] opacity-0">
         {SECTIONS.map((section) => (
-          <div key={section.title} className="rounded-3xl bg-white p-4 shadow-card">
+          <div key={section.title} className="rounded-3xl bg-glass p-4 shadow-card">
             <h2 className="text-sm font-semibold text-ink">{section.title}</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{section.text}</p>
           </div>

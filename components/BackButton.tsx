@@ -31,14 +31,13 @@ export default function BackButton({
       type="button"
       onClick={handleClick}
       aria-label="Назад"
-      className={`tap-scale flex h-11 w-11 items-center justify-center rounded-full shadow-card ${
-        variant === "solid" ? "bg-beige-dark" : "bg-white/90 backdrop-blur-sm"
+      className={`tap-scale flex h-11 w-11 items-center justify-center rounded-full ${
+        variant === "solid"
+          ? "bg-beige-dark text-on-gold shadow-button"
+          : "bg-[#221d16]/75 text-gold shadow-[inset_0_0_0_1px_rgba(226,211,181,.17)] backdrop-blur-sm"
       } ${className}`}
     >
-      <ChevronLeft
-        className={`w-5 h-5 ${variant === "solid" ? "text-white" : "text-ink"}`}
-        strokeWidth={2}
-      />
+      <ChevronLeft className="w-5 h-5" strokeWidth={2} />
     </button>
   );
 }

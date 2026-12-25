@@ -58,8 +58,8 @@ export function initTelegramApp(): void {
   try {
     webApp.ready();
     webApp.expand();
-    webApp.setHeaderColor?.("#F7F3ED");
-    webApp.setBackgroundColor?.("#F7F3ED");
+    webApp.setHeaderColor?.("#0a0705");
+    webApp.setBackgroundColor?.("#0a0705");
     webApp.disableVerticalSwipes?.();
   } catch {
     // Telegram bridge unavailable (e.g. running in a regular browser) — safe to ignore.

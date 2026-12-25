@@ -19,10 +19,39 @@ const SIZE_CLASSES: Record<"lg" | "md" | "sm", string> = {
 // маленьких точек звезды визуально "склеивает" соседей своим свечением — даже без реального
 // наложения кружков. Поэтому у md/sm точек тень заметно легче и компактнее.
 const SHADOW_CLASSES: Record<"lg" | "md" | "sm", string> = {
-  lg: "shadow-button",
-  md: "shadow-[0_3px_8px_rgba(140,59,78,0.3)]",
-  sm: "shadow-[0_1px_3px_rgba(140,59,78,0.25)]",
+  lg: "gem font-serif text-[17px]",
+  md: "bg-[radial-gradient(circle_at_50%_35%,#3a2610,#120b06_75%)] text-[#ffe9b8] shadow-[inset_0_0_0_1px_#ffd88c,0_0_8px_rgba(255,190,90,.35)]",
+  sm: "bg-[radial-gradient(circle_at_35%_30%,#fff6dc,#ffd88c_45%,#a0702c)] shadow-[0_0_6px_rgba(255,200,110,.7)]",
 };
+
+// The glowing star from the Cipher prototype (public/cipher/star.js) is drawn for a 372×342 box
+// whose star has its centre at (186, 176) and outer radius 172. Our pentagram has radius 35% of
+// the chart around its centre, so the canvas is scaled and placed to put the rays on its points.
+const FX_SCALE = 35 / 172;
+const FX_BOX = {
+  left: `${50 - 186 * FX_SCALE}%`,
+  top: `${50 - 176 * FX_SCALE}%`,
+  width: `${372 * FX_SCALE}%`,
+  height: `${342 * FX_SCALE}%`,
+};
+
+// Engraved dial: a ring with tick marks that slowly turns, as around the prototype's star.
+function Dial({ r, ticks, len, reverse }: { r: number; ticks: number; len: number; reverse?: boolean }) {
+  return (
+    <g className={`turn ${reverse ? "r" : ""}`} fill="none" stroke="#efc583" strokeOpacity={0.5}>
+      <circle cx="50" cy="50" r={r} strokeWidth={0.25} />
+      <circle cx="50" cy="50" r={r - len - 0.6} strokeWidth={0.18} />
+      {Array.from({ length: ticks }, (_, i) => (
+        <path
+          key={i}
+          d={`M50 ${50 - r}V${50 - r + (i % 5 ? len * 0.55 : len)}`}
+          strokeWidth={i % 5 ? 0.2 : 0.38}
+          transform={`rotate(${(i * 360) / ticks} 50 50)`}
+        />
+      ))}
+    </g>
+  );
+}
 
 const CIRCLE_DURATION = 1.1;
 const LINE_START = 1.1;
@@ -125,25 +154,20 @@ export default function StarChart({ result, onSelectPoint }: StarChartProps) {
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[360px]">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
-        <motion.circle
-          cx="50"
-          cy="50"
-          r="49"
-          fill="#fff"
-          stroke="#8C3B4E"
-          strokeWidth="0.6"
-          strokeOpacity="0.35"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: CIRCLE_DURATION, ease: "easeInOut" }}
-        />
+      <canvas data-fx="birth" data-sel="-1" aria-hidden className="pointer-events-none absolute" style={FX_BOX} />
+      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible">
+        <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: CIRCLE_DURATION }}>
+          <Dial r={48.5} ticks={60} len={2.4} />
+          <Dial r={24} ticks={40} len={1.6} reverse />
+        </motion.g>
         <motion.polyline
           points={polylinePoints}
           fill="none"
-          stroke="#8C3B4E"
-          strokeWidth="0.7"
+          stroke="#ffe2a6"
+          strokeOpacity={0.85}
+          strokeWidth="0.5"
           strokeLinejoin="round"
+          style={{ filter: "drop-shadow(0 0 1.2px rgba(255,190,90,.9))" }}
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: LINE_DURATION, delay: LINE_START, ease: "easeInOut" }}
@@ -167,11 +191,9 @@ export default function StarChart({ result, onSelectPoint }: StarChartProps) {
             animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
             transition={{ duration: 0.35, delay: getBadgeDelay(id), ease: "backOut" }}
             aria-label={`${value}`}
-            className={`tap-scale absolute z-10 flex items-center justify-center rounded-full font-semibold text-white ${
+            className={`tap-scale absolute z-10 flex items-center justify-center rounded-full font-semibold ${
               SIZE_CLASSES[size]
-            } ${SHADOW_CLASSES[size]} ${
-              size === "lg" ? "bg-beige-dark" : size === "md" ? "bg-beige-dark/85" : "bg-beige-dark/50"
-            }`}
+            } ${SHADOW_CLASSES[size]}`}
           >
             {size !== "sm" && value}
           </motion.button>

@@ -23,7 +23,7 @@ export default function AboutPage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/more" />
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">Об эксперте</h1>
+        <h1 className="font-serif text-[38px] leading-[1.04] font-semibold tracking-tight text-ink">Об эксперте</h1>
       </div>
 
       <div className="px-5 mt-6 animate-fade-up [animation-delay:60ms] opacity-0">
@@ -43,18 +43,18 @@ export default function AboutPage() {
         <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">
           Точка Силы — системный клуб
         </p>
-        <h2 className="mt-1 text-2xl font-semibold text-ink">{EXPERT_NAME}</h2>
+        <h2 className="mt-1 font-serif text-[28px] leading-[1.08] font-semibold text-ink">{EXPERT_NAME}</h2>
         <p className="mt-1.5 text-sm font-medium text-ink-soft">{EXPERT_TAGLINE}</p>
       </div>
 
       <div className="px-5 mt-6 animate-fade-up [animation-delay:120ms] opacity-0">
-        <div className="rounded-4xl bg-beige-dark p-6 text-center text-white shadow-lifted">
+        <div className="rounded-4xl bg-wine p-6 text-center text-ink">
           <p className="text-base leading-relaxed italic">«{QUOTE}»</p>
         </div>
       </div>
 
       <div className="px-5 mt-6 animate-fade-up [animation-delay:140ms] opacity-0">
-        <div className="rounded-4xl bg-white shadow-soft p-6 flex flex-col gap-4">
+        <div className="rounded-4xl bg-glass shadow-soft p-6 flex flex-col gap-4">
           {POINTS.map((text) => (
             <p key={text} className="text-sm leading-relaxed text-ink-soft">
               {text}
@@ -64,8 +64,8 @@ export default function AboutPage() {
       </div>
 
       <div className="px-5 mt-8 animate-fade-up [animation-delay:160ms] opacity-0">
-        <h3 className="text-lg font-semibold text-ink mb-3">Моя история</h3>
-        <div className="rounded-4xl bg-white shadow-soft p-6 flex flex-col gap-4">
+        <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Моя история</h3>
+        <div className="rounded-4xl bg-glass shadow-soft p-6 flex flex-col gap-4">
           {STORY.map((text) => (
             <p key={text} className="text-sm leading-relaxed text-ink-soft">
               {text}
@@ -75,7 +75,7 @@ export default function AboutPage() {
       </div>
 
       <div className="px-5 mt-8 animate-fade-up [animation-delay:180ms] opacity-0">
-        <h3 className="text-lg font-semibold text-ink mb-3">Мои соцсети</h3>
+        <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Мои соцсети</h3>
         <SocialLinks />
       </div>
     </main>

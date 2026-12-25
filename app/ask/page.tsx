@@ -10,7 +10,7 @@ export default function AskPage() {
   return (
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 animate-fade-up">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">Задать вопрос</h1>
+        <h1 className="font-serif text-[38px] leading-[1.04] font-semibold tracking-tight text-ink">Задать вопрос</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           Бот Сайфер ответит на основные вопросы и подскажет, что подойдёт именно вам — пишите
           прямо туда, в приложении переписку мы не ведём.
@@ -23,7 +23,7 @@ export default function AskPage() {
           {TOPICS.map((t) => (
             <span
               key={t}
-              className="rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-soft shadow-card"
+              className="rounded-full bg-glass px-4 py-2 text-sm font-medium text-ink-soft shadow-card"
             >
               {t}
             </span>
@@ -40,7 +40,7 @@ export default function AskPage() {
             hapticImpact("medium");
             requestBotAccess("qa5");
           }}
-          className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white pulse-glow"
+          className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold pulse-glow"
         >
           <MessageCircle className="w-5 h-5" strokeWidth={2} />
           Задать вопрос боту

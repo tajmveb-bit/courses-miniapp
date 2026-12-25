@@ -1,22 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import TelegramInit from "@/components/TelegramInit";
 import BottomNavigation from "@/components/BottomNavigation";
-
-const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
+import CipherWorld from "@/components/CipherWorld";
 
 export const metadata: Metadata = {
   title: "Точка Силы — Матрица судьбы",
@@ -28,7 +14,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#F7F3ED",
+  viewportFit: "cover",
+  themeColor: "#0a0705",
 };
 
 export default function RootLayout({
@@ -37,10 +24,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${cormorant.variable}`} suppressHydrationWarning>
-      <body className="font-sans bg-cream text-ink antialiased min-h-screen" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning>
+      <head>
+        <link rel="preload" href="/cipher/f/c600-cyr.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/cipher/f/m-cyr.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body className="font-sans text-ink antialiased min-h-screen" suppressHydrationWarning>
         <TelegramInit />
-        <div className="mx-auto max-w-md min-h-screen relative pb-[calc(88px+env(safe-area-inset-bottom))]">
+        <CipherWorld />
+        <div className="mx-auto max-w-md min-h-screen relative pb-[calc(104px+env(safe-area-inset-bottom))]">
           {children}
         </div>
         <BottomNavigation />

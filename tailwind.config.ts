@@ -7,16 +7,23 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Cipher palette: black and gold. The token names stay from the earlier light theme so every
+      // page picks the new look up without renaming: cream = page background, ink = text,
+      // beige = the gold accent (beige-light is a translucent gold tint).
       colors: {
-        cream: "#F7F3ED",
+        cream: "#0e0c09",
         beige: {
-          light: "#F3E3E6",
-          DEFAULT: "#8C3B4E",
-          dark: "#6E2436",
+          light: "rgb(255 216 140 / 0.13)",
+          DEFAULT: "#ffd88c",
+          dark: "#ffd88c",
         },
         ink: {
-          DEFAULT: "#3F3A35",
-          soft: "#6E6964",
+          DEFAULT: "#fdf6e9",
+          soft: "#d2c3a6",
+        },
+        gold: {
+          DEFAULT: "#ffd88c",
+          deep: "#241503",
         },
       },
       fontFamily: {
@@ -35,10 +42,10 @@ const config: Config = {
         "5xl": "2.75rem",
       },
       boxShadow: {
-        soft: "0 8px 30px rgba(63, 58, 53, 0.08)",
-        card: "0 4px 20px rgba(63, 58, 53, 0.06)",
-        lifted: "0 20px 40px rgba(63, 58, 53, 0.12)",
-        button: "0 10px 24px rgba(110, 36, 54, 0.35)",
+        soft: "inset 0 0 0 1px rgba(226,211,181,.17), inset 0 1px rgba(255,255,255,.12), 0 16px 40px rgba(6,5,4,.35)",
+        card: "inset 0 0 0 1px rgba(226,211,181,.17), inset 0 1px rgba(255,255,255,.12), 0 12px 30px rgba(6,5,4,.3)",
+        lifted: "inset 0 0 0 1px rgba(226,211,181,.17), inset 0 1px rgba(255,255,255,.2), 0 16px 50px rgba(3,3,2,.75)",
+        button: "0 10px 34px rgba(243,214,150,.22), inset 0 1px #fff",
       },
       spacing: {
         "safe-b": "env(safe-area-inset-bottom)",

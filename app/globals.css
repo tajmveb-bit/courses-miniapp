@@ -2,18 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== Cipher design (from the "Cipher: личный кабинет" prototype) ===== */
+
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(/cipher/f/c500-cyr.woff2) format("woff2");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(/cipher/f/c500-lat.woff2) format("woff2");unicode-range:U+0000-03FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600 700;src:url(/cipher/f/c600-cyr.woff2) format("woff2");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600 700;src:url(/cipher/f/c600-lat.woff2) format("woff2");unicode-range:U+0000-03FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Manrope;font-weight:300 800;src:url(/cipher/f/m-cyr.woff2) format("woff2");unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:Manrope;font-weight:300 800;src:url(/cipher/f/m-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Manrope;font-weight:300 800;src:url(/cipher/f/m-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+20A0-20CF;font-display:swap}
+
+:root {
+  color-scheme: dark;
+  --ink: #fdf6e9;
+  --soft: #d2c3a6;
+  --gold: #ffd88c;
+  --glass: linear-gradient(160deg, rgba(60, 52, 39, 0.74), rgba(26, 23, 17, 0.8));
+  --edge: rgba(226, 211, 181, 0.17);
+  --line: rgba(226, 211, 181, 0.14);
+  --btn: linear-gradient(105deg, #e2a94c, #ffeec2 46%, #dc9f42);
+}
+
+/* Only html gets a colour: a background on body would cover the sky and the 3D scene, which sit
+   on negative layers behind the page. */
+html {
+  background-color: #0a0806;
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
-  background-color: #f7f3ed;
-  color: #3f3a35;
+  color: var(--ink);
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
 }
 
+body {
+  overflow-x: clip;
+}
+
+/* The night sky behind every screen, kept to the app's column on wide screens. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 448px);
+  transform: translateX(-50%);
+  background: #0e0c09 url(/cipher/night.webp) 50% 0 / cover;
+  z-index: -3;
+}
+
+/* The 3D scene (public/cipher/world.js) draws into #world behind the page, sparks into #sky. */
+#world {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 448px;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+#sky {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 448px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+/* A place for a 3D object: the scene moves the object into this box. Without WebGL it glows. */
+.w3 {
+  width: 100%;
+  pointer-events: none;
+}
+.no3d .w3 {
+  background: radial-gradient(circle, #fff 2%, #f3dcaa 7%, rgba(243, 220, 170, 0.18) 24%, transparent 55%);
+}
+
 * {
   box-sizing: border-box;
+  font-variant-numeric: lining-nums;
 }
 
 ::-webkit-scrollbar {
@@ -38,23 +114,103 @@ button {
   font-family: inherit;
 }
 
+::placeholder {
+  color: #a69b85;
+  opacity: 1;
+}
+
+input,
+textarea,
+select {
+  color: var(--ink);
+}
+
+.font-serif {
+  font-weight: 500;
+}
+
+@layer utilities {
+  /* Translucent gold-edged card — the prototype's .card. */
+  .bg-glass {
+    background-image: var(--glass);
+    box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px rgba(255, 255, 255, 0.12), 0 16px 40px rgba(6, 5, 4, 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  /* Opaque panel for bottom sheets, which sit over other content. */
+  .bg-sheet {
+    background: linear-gradient(180deg, #2a241b, #15120e 60%);
+    box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px rgba(255, 255, 255, 0.18), 0 -20px 60px rgba(0, 0, 0, 0.6);
+  }
+  /* Field on a dark page. */
+  .bg-field {
+    background-color: rgba(12, 11, 8, 0.72);
+    box-shadow: inset 0 0 0 1.5px rgba(226, 211, 181, 0.34);
+  }
+  /* Warm lit card for offers — the prototype's .wine. */
+  .bg-wine {
+    background: radial-gradient(130% 110% at 88% 0, rgba(255, 186, 84, 0.42), transparent 55%),
+      radial-gradient(110% 100% at 0 100%, rgba(243, 205, 130, 0.28), transparent 55%),
+      linear-gradient(160deg, rgba(74, 50, 22, 0.9), rgba(24, 17, 11, 0.94));
+    box-shadow: inset 0 0 0 1px rgba(243, 220, 170, 0.38), 0 18px 44px rgba(6, 5, 4, 0.45);
+  }
+  .text-gradient {
+    background: linear-gradient(180deg, #fff 20%, #f6e2b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Gold buttons and filled accents: the solid gold becomes the prototype's lit gradient. */
+.bg-beige-dark {
+  background-image: var(--btn);
+}
+.text-on-gold {
+  color: #241503;
+}
+
+/* Light sweeping across a gold button. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: shine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-110%);
+  }
+  85%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+
 .tap-scale {
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.2s ease, opacity 0.15s ease;
 }
 
 .tap-scale:active {
-  transform: scale(0.96);
-  opacity: 0.9;
+  transform: scale(0.97);
 }
 
 @keyframes pulseGlow {
   0%,
   100% {
-    box-shadow: 0 10px 24px rgba(110, 36, 54, 0.35);
+    box-shadow: 0 10px 34px rgba(243, 214, 150, 0.22), inset 0 1px #fff;
     transform: translateY(0);
   }
   50% {
-    box-shadow: 0 14px 34px rgba(110, 36, 54, 0.55);
+    box-shadow: 0 14px 44px rgba(243, 214, 150, 0.4), inset 0 1px #fff;
     transform: translateY(-2px);
   }
 }
@@ -77,34 +233,54 @@ button {
   animation: floatSoft 3s ease-in-out infinite;
 }
 
-/* ===== Reference animation set (client-provided mockup, "Genial Space" home redesign) ===== */
-@keyframes gsZoom {
+/* Screens rise in, as in the prototype. */
+@keyframes rise {
   from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1.04);
-  }
-}
-@keyframes gsBreath {
-  0%,
-  100% {
-    transform: scale(1.04);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-}
-@keyframes gsRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.65;
-  }
-  100% {
-    transform: scale(1.9);
     opacity: 0;
+    transform: translateY(26px);
   }
 }
+.rise {
+  animation: rise 0.8s both cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+
+/* Matrix star: glow canvas (public/cipher/star.js) under the chart, slowly turning dials. */
+.star-fx {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+}
+.turn {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: turn 80s linear infinite;
+}
+.turn.r {
+  animation-duration: 55s;
+  animation-direction: reverse;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gem-like number badge. */
+.gem {
+  background: radial-gradient(circle at 50% 35%, #3a2610, #120b06 75%);
+  box-shadow: inset 0 0 0 1.5px var(--gold), inset 0 0 14px rgba(255, 200, 110, 0.35), 0 0 30px rgba(255, 190, 90, 0.38);
+  color: #ffe9b8;
+}
+
+/* Icon tile. */
+.ic-tile {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 200, 110, 0.32), rgba(255, 190, 90, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(255, 216, 140, 0.35), 0 0 22px rgba(255, 190, 90, 0.16);
+}
+
+/* ===== Earlier animation set, still used by some screens ===== */
 @keyframes gsShine {
   0% {
     transform: translateX(-140%) skewX(-20deg);
@@ -138,24 +314,6 @@ button {
     transform: scale(1);
   }
 }
-@keyframes gsDraw {
-  from {
-    stroke-dashoffset: 120;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.gs-hero-img {
-  animation: gsZoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards, gsBreath 14s ease-in-out 2.4s infinite;
-}
-.gs-ring {
-  animation: gsRing 2.2s ease-out infinite;
-}
-.gs-ring2 {
-  animation: gsRing 2.2s ease-out 1.1s infinite;
-}
 .gs-shine {
   animation: gsShine 3.6s ease-in-out 1.6s infinite;
 }
@@ -171,22 +329,32 @@ button {
 .gs-star2 {
   animation: gsTwinkle 3.2s ease-in-out 0.8s infinite;
 }
-.gs-line {
-  stroke-dasharray: 120;
-  animation: gsDraw 1.6s ease-out 1s both;
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .gs-hero-img,
-  .gs-ring,
-  .gs-ring2,
-  .gs-shine,
-  .gs-marquee,
-  .gs-spin,
-  .gs-star,
-  .gs-star2,
-  .gs-line,
-  .pulse-glow,
-  .float-soft {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
+}
+
+.nav-pop {
+  animation: navPop 0.55s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+@keyframes navPop {
+  from {
+    transform: scale(0.6) rotate(-25deg);
+  }
+}
+
+/* Home hero: the glowing star sits on top of the 3D sphere's box. */
+.op1 > canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(258px, 70vw);
+  aspect-ratio: 372 / 342;
+  pointer-events: none;
 }

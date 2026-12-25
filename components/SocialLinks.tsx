@@ -33,7 +33,7 @@ export default function SocialLinks() {
           rel="noopener noreferrer"
           onClick={() => hapticSelection()}
           aria-label={label}
-          className="tap-scale flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-card"
+          className="tap-scale flex h-12 w-12 items-center justify-center rounded-2xl bg-glass shadow-card"
         >
           <Icon className="w-5 h-5 text-ink" strokeWidth={1.8} />
         </a>

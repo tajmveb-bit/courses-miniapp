@@ -10,14 +10,14 @@
 <style>
 /* Мир: чёрный, бордо, золото. Композиция: вращающийся круг арканов за единственной карточкой. */
 :root{
-  --ink:#0a0507; --wine:#6e1423; --wine-hi:#a22a3f; --gold:#c9a45c; --gold-hi:#f0dba6; --ivory:#f4ecdf; --muted:#b9a99a;
+  --ink:#0a0507; --wine:#6e1423; --wine-hi:#a22a3f; --gold:#ffd88c; --gold-hi:#ffeec2; --ivory:#f4ecdf; --muted:#b9a99a;
   --display:'Playfair Display','Cormorant Garamond',Georgia,serif;
   --body:'Cormorant Garamond','Playfair Display',Georgia,serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:radial-gradient(120% 90% at 50% 0%,#240a12 0%,var(--ink) 55%,#050203 100%);color:var(--ivory);font-family:var(--body);font-size:20px;line-height:1.45;overflow-x:hidden}
+body{background:#0e0c09 url(/cipher/night.webp) 50% 0/cover fixed;color:var(--ivory);font-family:var(--body);font-size:20px;line-height:1.45;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bg{z-index:0}
 #fx{z-index:5}
@@ -26,7 +26,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .r1{animation:spin 140s linear infinite}.r2{animation:spin 90s linear infinite reverse}.r3{animation:spin 200s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 main{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px}
-.card{width:min(560px,100%);position:relative;padding:36px 30px 30px;border:1px solid rgba(201,164,92,.45);background:linear-gradient(160deg,rgba(40,10,18,.82),rgba(10,5,7,.88));backdrop-filter:blur(6px);box-shadow:0 0 0 6px rgba(10,5,7,.6),0 0 0 7px rgba(201,164,92,.18),0 30px 80px rgba(0,0,0,.7),inset 0 0 60px rgba(110,20,35,.25)}
+.card{width:min(560px,100%);position:relative;padding:36px 30px 30px;border:1px solid rgba(201,164,92,.45);background:linear-gradient(160deg,rgba(60,52,39,.8),rgba(26,23,17,.86));backdrop-filter:blur(6px);box-shadow:0 0 0 6px rgba(10,5,7,.6),0 0 0 7px rgba(201,164,92,.18),0 30px 80px rgba(0,0,0,.7),inset 0 0 60px rgba(255,190,90,.08)}
 .card:before,.card:after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold)}
 .card:before{left:-8px;top:-8px;border-right:0;border-bottom:0}.card:after{right:-8px;bottom:-8px;border-left:0;border-top:0}
 .eyebrow{font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);text-align:center}
@@ -73,7 +73,7 @@ button.ghost{background:none;color:var(--gold);border:1px solid rgba(201,164,92,
 .why p{font-size:19px;color:var(--ivory)}
 .why p em{color:var(--gold-hi);font-style:normal;font-weight:600}
 .fine{margin-top:22px;text-align:center;font-size:16px;color:var(--muted);font-style:italic}
-.offer{margin-top:26px;padding:22px 20px;border:1px solid rgba(201,162,75,.45);border-radius:14px;background:linear-gradient(160deg,rgba(90,16,32,.35),rgba(0,0,0,.25));text-align:center}
+.offer{margin-top:26px;padding:22px 20px;border:1px solid rgba(201,162,75,.45);border-radius:14px;background:radial-gradient(130% 110% at 88% 0,rgba(255,186,84,.32),transparent 55%),linear-gradient(160deg,rgba(74,50,22,.7),rgba(24,17,11,.8));text-align:center}
 .offer-t{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-hi);margin-bottom:10px}
 .offer p{margin:8px 0;font-size:17px;line-height:1.5}
 .cta{margin-top:14px;text-align:center;font-size:19px;color:var(--gold-hi)}
@@ -300,7 +300,7 @@ const $ = id => document.getElementById(id);
   for(let i=0;i<10;i++){ const g=mk('g',{transform:`rotate(${i*36})`},B); const t=mk('text',{x:0,y:-312,'text-anchor':'middle','font-size':34,fill:'#e0c98f','font-family':'Playfair Display, serif',opacity:.8},g); t.textContent=i; }
   const C=$('ringC');
   for(let i=0;i<5;i++){ const pts=[]; for(let j=0;j<5;j++){const a=(j*144+i*0-90)*Math.PI/180;pts.push((230*Math.cos(a)).toFixed(1)+','+(230*Math.sin(a)).toFixed(1));} mk('polygon',{points:pts.join(' '),fill:'none',stroke:'#c9a45c','stroke-width':.8,opacity:.5,transform:`rotate(${i*14.4})`},C); }
-  mk('circle',{r:230,fill:'none',stroke:'#6e1423','stroke-width':2,opacity:.8},C);
+  mk('circle',{r:230,fill:'none',stroke:'#8a6a35','stroke-width':2,opacity:.8},C);
 })();
 
 /* фон: поток цифр с глубиной и размытием */

@@ -106,12 +106,12 @@ export default function CompatibilityPage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/matrix" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Совместимость</h1>
+        <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Совместимость</h1>
       </div>
 
       <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
         <UnlockGate section="compatibility" title="Совместимость">
-          <div className="rounded-4xl bg-white shadow-soft p-6">
+          <div className="rounded-4xl bg-glass shadow-soft p-6">
             <p className="text-sm leading-relaxed text-ink-soft mb-4">
               Введите даты рождения двух партнёров, чтобы узнать причину встречи, возможные
               конфликты, деловую совместимость и тип отношений.
@@ -124,7 +124,7 @@ export default function CompatibilityPage() {
               type="button"
               disabled={!parsedA || !parsedB}
               onClick={handleCalculate}
-              className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white pulse-glow disabled:opacity-40"
+              className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold pulse-glow disabled:opacity-60"
             >
               <Heart className="w-5 h-5" strokeWidth={2} />
               Рассчитать совместимость
@@ -136,7 +136,7 @@ export default function CompatibilityPage() {
           <button
             type="button"
             onClick={openMeeting}
-            className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+            className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
           >
             <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
               {meeting}
@@ -150,7 +150,7 @@ export default function CompatibilityPage() {
           <button
             type="button"
             onClick={openConflict}
-            className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+            className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
           >
             <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
               {conflict}
@@ -164,7 +164,7 @@ export default function CompatibilityPage() {
           <button
             type="button"
             onClick={openBusiness}
-            className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+            className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
           >
             <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
               {business}
@@ -178,7 +178,7 @@ export default function CompatibilityPage() {
           <button
             type="button"
             onClick={openLifePath}
-            className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+            className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
           >
             <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
               {lifePath.compatibilityNumber}

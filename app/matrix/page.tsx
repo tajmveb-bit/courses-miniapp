@@ -101,11 +101,14 @@ export default function MatrixPage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/more" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Матрица судьбы</h1>
+        <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Матрица судьбы</h1>
       </div>
 
+      {/* Until there's a result, the 3D star of the Cipher scene stands here. */}
+      {!result && <div className="w3 mt-2" data-w="matrix" style={{ height: 250 }} aria-hidden />}
+
       <div className="px-5 mt-6 animate-fade-up [animation-delay:60ms] opacity-0">
-        <div className="rounded-4xl bg-white shadow-soft p-6">
+        <div className="rounded-4xl bg-glass shadow-soft p-6">
           <p className="text-sm text-ink-soft leading-relaxed">
             Введите дату рождения, чтобы рассчитать свою личную матрицу: предназначения,
             роковую ошибку, чакры и код души.
@@ -117,7 +120,7 @@ export default function MatrixPage() {
             type="button"
             disabled={dateInput.length !== 10}
             onClick={handleCalculate}
-            className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white pulse-glow disabled:opacity-40"
+            className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold pulse-glow disabled:opacity-60"
           >
             <Sparkles className="w-5 h-5" strokeWidth={2} />
             Рассчитать
@@ -131,9 +134,9 @@ export default function MatrixPage() {
             <button
               type="button"
               onClick={() => setSelectedEnergyId(result.mainEnergy)}
-              className="tap-scale w-full rounded-4xl bg-white shadow-soft p-6 text-left flex items-center gap-4"
+              className="tap-scale w-full rounded-4xl bg-glass shadow-soft p-6 text-left flex items-center gap-4"
             >
-              <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-beige-dark text-2xl font-semibold text-white shadow-button">
+              <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full gem font-serif text-[28px] font-semibold">
                 {result.mainEnergy}
               </span>
               <div>
@@ -151,9 +154,9 @@ export default function MatrixPage() {
             <button
               type="button"
               onClick={() => personalYearArcana !== null && setSelectedEnergyId(personalYearArcana)}
-              className="tap-scale w-full rounded-4xl bg-white shadow-soft p-6 text-left flex items-center gap-4"
+              className="tap-scale w-full rounded-4xl bg-glass shadow-soft p-6 text-left flex items-center gap-4"
             >
-              <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-beige-dark text-2xl font-semibold text-white shadow-button">
+              <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full gem font-serif text-[28px] font-semibold">
                 {personalYearArcana}
               </span>
               <div>
@@ -171,8 +174,8 @@ export default function MatrixPage() {
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:120ms] opacity-0">
-            <h2 className="text-lg font-semibold text-ink mb-3">Звезда</h2>
-            <div className="rounded-4xl bg-white shadow-soft p-5">
+            <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Звезда</h2>
+            <div className="rounded-4xl bg-glass shadow-soft p-5">
               <StarChart
                 result={result}
                 onSelectPoint={(value) => (unlocked ? setSelectedEnergyId(value) : goToUnlock())}
@@ -186,7 +189,7 @@ export default function MatrixPage() {
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:140ms] opacity-0">
-            <h2 className="text-lg font-semibold text-ink mb-3">5 предназначений</h2>
+            <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">5 предназначений</h2>
             <div className="grid grid-cols-2 gap-3">
               {DESTINY_LABELS.map(({ key, label }) => {
                 const value = result.destinies[key];
@@ -195,7 +198,7 @@ export default function MatrixPage() {
                     key={key}
                     type="button"
                     onClick={() => (unlocked ? setSelectedEnergyId(value) : goToUnlock())}
-                    className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+                    className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
                   >
                     <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
                       {value}
@@ -216,7 +219,7 @@ export default function MatrixPage() {
             </div>
 
             {unlocked && (
-              <div className="mt-3 rounded-3xl bg-cream p-4">
+              <div className="mt-3 rounded-3xl bg-black/30 p-4 shadow-[inset_0_0_0_1px_rgba(226,211,181,.12)]">
                 <p className="text-sm font-semibold text-ink">
                   Попытка №{getPersonalDestinyAttempt(result.day).attempt} в программе личности
                 </p>
@@ -229,7 +232,7 @@ export default function MatrixPage() {
             <button
               type="button"
               onClick={() => (unlocked ? setShowFatalMistake(true) : goToUnlock())}
-              className="tap-scale mt-3 w-full rounded-3xl bg-white p-4 shadow-card flex items-center gap-3"
+              className="tap-scale mt-3 w-full rounded-3xl bg-glass p-4 shadow-card flex items-center gap-3"
             >
               <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
                 {result.fatalMistake}
@@ -246,7 +249,7 @@ export default function MatrixPage() {
               </div>
             </button>
 
-            <h2 className="text-lg font-semibold text-ink mb-3 mt-6">Родовые ошибки</h2>
+            <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3 mt-6">Родовые ошибки</h2>
             <div className="grid grid-cols-2 gap-3">
               {ANCESTRAL_LABELS.map(({ label, point }) => {
                 const value = result.points[point];
@@ -262,7 +265,7 @@ export default function MatrixPage() {
                       hapticSelection();
                       setAncestralLabel(label);
                     }}
-                    className="tap-scale flex items-center gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+                    className="tap-scale flex items-center gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
                   >
                     <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-beige-light text-base font-semibold text-beige-dark">
                       {value}
@@ -282,8 +285,8 @@ export default function MatrixPage() {
               })}
             </div>
 
-            <h2 className="text-lg font-semibold text-ink mb-3 mt-6">Чакры</h2>
-            <div className="rounded-3xl bg-white p-4 shadow-card flex justify-between flex-wrap gap-y-3">
+            <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3 mt-6">Чакры</h2>
+            <div className="rounded-3xl bg-glass p-4 shadow-card flex justify-between flex-wrap gap-y-3">
               {result.chakras.map((value, i) => (
                 <NumberBadge
                   key={i}
@@ -294,8 +297,8 @@ export default function MatrixPage() {
               ))}
             </div>
 
-            <h2 className="text-lg font-semibold text-ink mb-3 mt-6">Код души</h2>
-            <div className="rounded-3xl bg-white p-4 shadow-card flex justify-center gap-6">
+            <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3 mt-6">Код души</h2>
+            <div className="rounded-3xl bg-glass p-4 shadow-card flex justify-center gap-6">
               {result.soulCode.map((value, i) => (
                 <NumberBadge
                   key={i}
@@ -309,7 +312,7 @@ export default function MatrixPage() {
             <div className="mt-6 flex flex-col gap-3">
               <Link
                 href="/matrix/forecast"
-                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-card"
+                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-glass p-4 shadow-card"
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">Прогноз</p>
@@ -326,7 +329,7 @@ export default function MatrixPage() {
 
               <Link
                 href="/matrix/karmic-knots"
-                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-card"
+                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-glass p-4 shadow-card"
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">Кармические узлы</p>
@@ -343,7 +346,7 @@ export default function MatrixPage() {
 
               <Link
                 href="/matrix/spiritual-sphere"
-                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-card"
+                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-glass p-4 shadow-card"
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">Сфера духовности</p>
@@ -360,7 +363,7 @@ export default function MatrixPage() {
 
               <Link
                 href="/matrix/relationships"
-                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-card"
+                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-glass p-4 shadow-card"
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">Сфера отношений</p>
@@ -377,7 +380,7 @@ export default function MatrixPage() {
 
               <Link
                 href="/matrix/compatibility"
-                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-white p-4 shadow-card"
+                className="tap-scale flex items-center justify-between gap-3 rounded-3xl bg-glass p-4 shadow-card"
               >
                 <div>
                   <p className="text-sm font-semibold text-ink">Совместимость</p>
@@ -405,11 +408,11 @@ export default function MatrixPage() {
           )}
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:300ms] opacity-0">
-            <div className="rounded-4xl bg-beige-dark p-6 text-center text-white shadow-lifted">
+            <div className="rounded-4xl bg-wine p-6 text-center text-ink">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
                 <Phone className="w-6 h-6 text-white" strokeWidth={1.8} />
               </div>
-              <h3 className="mt-4 text-lg font-semibold">Личная консультация с Анастасией</h3>
+              <h3 className="mt-4 font-serif text-[24px] leading-tight font-semibold">Личная консультация с Анастасией</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/80">
                 Часовая встреча, на которой разбираем всю вашу матрицу целиком: предназначения,
                 прогнозы, отношения, финансы и любые вопросы, которые для вас важны — 50 000 ₸.
@@ -420,7 +423,7 @@ export default function MatrixPage() {
                   hapticImpact("light");
                   requestBotAccess("consult");
                 }}
-                className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-base font-semibold text-beige-dark shadow-button"
+                className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold shadow-button"
               >
                 <MessageCircle className="w-5 h-5" strokeWidth={2} />
                 Записаться в Telegram

@@ -33,11 +33,11 @@ export default function UnlockGate({
   };
 
   return (
-    <div className="rounded-4xl bg-white shadow-soft p-6 text-center">
+    <div className="rounded-4xl bg-glass shadow-soft p-6 text-center">
       <div className="float-soft mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-beige-light">
         <Lock className="w-6 h-6 text-beige-dark" strokeWidth={1.8} />
       </div>
-      <h3 className="mt-4 text-lg font-semibold text-ink">{title}</h3>
+      <h3 className="mt-4 font-serif text-[24px] leading-tight font-semibold text-ink">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         {description} — {price}. Оформите доступ у бота в Telegram, и вы получите код
         разблокировки.
@@ -49,7 +49,7 @@ export default function UnlockGate({
           hapticImpact("light");
           requestBotAccess(section);
         }}
-        className="tap-scale pulse-glow mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white"
+        className="tap-scale pulse-glow mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold"
       >
         <MessageCircle className="w-5 h-5" strokeWidth={2} />
         Получить доступ в Telegram
@@ -62,12 +62,12 @@ export default function UnlockGate({
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="Код доступа"
-            className="w-0 flex-1 min-w-0 rounded-2xl border border-black/10 bg-cream px-4 py-3 text-base text-ink text-center tracking-wide outline-none focus:border-beige-dark"
+            className="w-0 flex-1 min-w-0 rounded-2xl border border-[#e2d3b5]/30 bg-black/40 px-4 py-3 text-base text-ink text-center tracking-wide outline-none focus:border-beige-dark"
           />
           <button
             type="submit"
             disabled={checking || code.trim().length === 0}
-            className="tap-scale flex-shrink-0 rounded-2xl bg-beige-light px-4 py-3 text-sm font-semibold text-beige-dark disabled:opacity-40"
+            className="tap-scale flex-shrink-0 rounded-2xl bg-beige-light px-4 py-3 text-sm font-semibold text-beige-dark disabled:opacity-60"
           >
             {checking ? "..." : "Ввести"}
           </button>

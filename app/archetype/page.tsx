@@ -66,12 +66,12 @@ export default function ArchetypePage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/more" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Тест на архетип</h1>
+        <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Тест на архетип</h1>
       </div>
 
       {phase === "intro" && (
         <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
-          <div className="rounded-4xl bg-white shadow-soft p-6">
+          <div className="rounded-4xl bg-glass shadow-soft p-6">
             <p className="text-sm text-ink-soft leading-relaxed">
               Двенадцать вопросов о том, как вы на самом деле принимаете решения. В конце — ваш
               архетип, подходящие сферы и первый шаг.
@@ -82,13 +82,13 @@ export default function ArchetypePage() {
                 hapticImpact("medium");
                 restart();
               }}
-              className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white pulse-glow"
+              className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold pulse-glow"
             >
               <Sparkles className="w-5 h-5" strokeWidth={2} />
               Начать тест
             </button>
 
-            <div className="mt-6 flex justify-center gap-8 border-t border-black/5 pt-5">
+            <div className="mt-6 flex justify-center gap-8 border-t border-[#e2d3b5]/15 pt-5">
               <div className="text-center">
                 <p className="text-xs text-ink-soft">Вопросов</p>
                 <p className="mt-0.5 text-lg font-semibold text-ink">12</p>
@@ -125,7 +125,7 @@ export default function ArchetypePage() {
                 key={opt.label}
                 type="button"
                 onClick={() => choose(opt.key)}
-                className="tap-scale flex items-start gap-3 rounded-3xl bg-white p-4 shadow-card text-left"
+                className="tap-scale flex items-start gap-3 rounded-3xl bg-glass p-4 shadow-card text-left"
               >
                 <span className="text-sm font-semibold text-beige-dark italic min-w-[20px]">{ROMAN[i]}</span>
                 <span className="text-sm leading-relaxed text-ink">{opt.label}</span>
@@ -149,22 +149,22 @@ export default function ArchetypePage() {
       {phase === "result" && (
         <>
           <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
-            <div className="rounded-4xl bg-white shadow-soft p-6 text-center">
+            <div className="rounded-4xl bg-glass shadow-soft p-6 text-center">
               <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">Ваш архетип</p>
-              <h2 className="mt-2 text-3xl font-semibold text-ink">{primary.name}</h2>
+              <h2 className="mt-2 font-serif text-[38px] leading-[1.04] font-semibold text-ink">{primary.name}</h2>
               <p className="mt-1 text-sm font-medium italic text-beige-dark">{primary.subtitle}</p>
               <p className="mt-4 text-sm leading-relaxed text-ink-soft">{primary.lead}</p>
             </div>
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:80ms] opacity-0">
-            <h3 className="text-lg font-semibold text-ink mb-3">Как это работает в вас</h3>
+            <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Как это работает в вас</h3>
             <div className="flex flex-col gap-3">
-              <div className="rounded-3xl bg-white shadow-card p-5">
+              <div className="rounded-3xl bg-glass shadow-card p-5">
                 <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">В плюсе</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{primary.plus}</p>
               </div>
-              <div className="rounded-3xl bg-white shadow-card p-5">
+              <div className="rounded-3xl bg-glass shadow-card p-5">
                 <p className="text-xs font-medium uppercase tracking-wide text-beige-dark">В минусе</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{primary.minus}</p>
               </div>
@@ -172,11 +172,11 @@ export default function ArchetypePage() {
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:100ms] opacity-0">
-            <h3 className="text-lg font-semibold text-ink mb-3">Где ваша энергия работает</h3>
+            <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Где ваша энергия работает</h3>
             <p className="text-sm leading-relaxed text-ink-soft mb-3">{primary.sphereIntro}</p>
             <div className="flex flex-wrap gap-2">
               {primary.spheres.map((s) => (
-                <span key={s} className="rounded-full bg-white px-3.5 py-2 text-xs font-medium text-ink shadow-card">
+                <span key={s} className="rounded-full bg-glass px-3.5 py-2 text-xs font-medium text-ink shadow-card">
                   {s}
                 </span>
               ))}
@@ -184,10 +184,10 @@ export default function ArchetypePage() {
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:120ms] opacity-0">
-            <h3 className="text-lg font-semibold text-ink mb-3">Куда двигаться</h3>
+            <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Куда двигаться</h3>
             <div className="flex flex-col gap-2.5">
               {primary.steps.map((step, i) => (
-                <div key={step} className="rounded-3xl bg-white shadow-card p-4 flex gap-3">
+                <div key={step} className="rounded-3xl bg-glass shadow-card p-4 flex gap-3">
                   <span className="text-sm font-semibold italic text-beige-dark min-w-[24px]">{STEP_NUM[i]}</span>
                   <span className="text-sm leading-relaxed text-ink-soft">{step}</span>
                 </div>
@@ -196,14 +196,14 @@ export default function ArchetypePage() {
           </div>
 
           <div className="px-5 mt-6 animate-fade-up [animation-delay:140ms] opacity-0">
-            <h3 className="text-lg font-semibold text-ink mb-3">Что чаще всего мешает</h3>
-            <div className="rounded-3xl bg-white shadow-card p-5">
+            <h3 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Что чаще всего мешает</h3>
+            <div className="rounded-3xl bg-glass shadow-card p-5">
               <p className="text-sm leading-relaxed text-ink-soft">{primary.blocker}</p>
             </div>
           </div>
 
           <div className="px-5 mt-5 animate-fade-up [animation-delay:150ms] opacity-0">
-            <div className="rounded-3xl bg-cream p-4">
+            <div className="rounded-3xl bg-black/30 p-4 shadow-[inset_0_0_0_1px_rgba(226,211,181,.12)]">
               <p className="text-sm leading-relaxed text-ink-soft">
                 <span className="font-semibold text-ink">Ваш второй архетип: {secondary.name}.</span> Он
                 звучит тише, но включается в стрессе и в отношениях. Чистых архетипов не бывает:
@@ -214,9 +214,9 @@ export default function ArchetypePage() {
           </div>
 
           <div className="px-5 mt-8 animate-fade-up [animation-delay:160ms] opacity-0">
-            <div className="rounded-4xl bg-beige-dark p-6 text-center text-white shadow-lifted">
-              <p className="text-xs font-medium uppercase tracking-wide text-beige-light">Следующий шаг</p>
-              <h3 className="mt-2 text-lg font-semibold">Архетип — это верхний слой</h3>
+            <div className="rounded-4xl bg-wine p-6 text-center text-ink">
+              <p className="text-xs font-medium uppercase tracking-wide text-beige">Следующий шаг</p>
+              <h3 className="mt-2 font-serif text-[24px] leading-tight font-semibold">Архетип — это верхний слой</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/80">
                 Тест показывает, как вы действуете. Ваша дата рождения в Матрице судьбы показывает,
                 почему именно так и где энергия уходит впустую — это уже личный разбор.
@@ -224,7 +224,7 @@ export default function ArchetypePage() {
               <Link
                 href="/matrix"
                 onClick={() => hapticImpact("light")}
-                className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-base font-semibold text-beige-dark shadow-button"
+                className="tap-scale mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold shadow-button"
               >
                 Рассчитать Матрицу судьбы
                 <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -249,7 +249,7 @@ export default function ArchetypePage() {
                 hapticImpact("light");
                 setPhase("intro");
               }}
-              className="tap-scale flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-ink shadow-card"
+              className="tap-scale flex w-full items-center justify-center gap-2 rounded-full bg-glass px-6 py-4 text-sm font-semibold text-ink shadow-card"
             >
               <RotateCcw className="w-4 h-4" strokeWidth={2} />
               Пройти заново

@@ -26,7 +26,7 @@ export default function NumberBadge({ value, label, size = "md", onClick }: Numb
       className="tap-scale flex flex-col items-center gap-1.5"
     >
       <span
-        className={`flex items-center justify-center rounded-full bg-beige-dark font-semibold text-white shadow-button ${SIZE_CLASSES[size]}`}
+        className={`flex items-center justify-center rounded-full gem font-serif font-semibold ${SIZE_CLASSES[size]}`}
       >
         {value}
       </span>

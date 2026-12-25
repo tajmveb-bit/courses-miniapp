@@ -79,7 +79,7 @@ export default function DateInput({ value, onChange, label }: DateInputProps) {
   return (
     <div className="w-full">
       {label && <p className="mb-1.5 text-xs text-ink-soft">{label}</p>}
-      <div className="flex items-center justify-center gap-1 rounded-2xl border border-black/10 bg-cream px-4 py-3 focus-within:border-beige-dark">
+      <div className="flex items-center justify-center gap-1 rounded-2xl border border-[#e2d3b5]/30 bg-black/40 px-4 py-3 focus-within:border-beige-dark">
         <input
           ref={dayRef}
           value={day}
@@ -122,7 +122,7 @@ export default function DateInput({ value, onChange, label }: DateInputProps) {
             type="button"
             onClick={clear}
             aria-label="Очистить дату"
-            className="tap-scale flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-black/10 text-ink-soft"
+            className="tap-scale flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white/10 text-ink-soft"
           >
             <X className="w-3.5 h-3.5" strokeWidth={2.5} />
           </button>

@@ -73,12 +73,12 @@ export default function ForecastPage() {
     <main className="pt-safe-t pb-10">
       <div className="px-5 pt-6 flex items-center gap-3 animate-fade-up">
         <BackButton fallbackHref="/matrix" />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Прогноз</h1>
+        <h1 className="font-serif text-[34px] leading-[1.05] font-semibold tracking-tight text-ink">Прогноз</h1>
       </div>
 
       <div className="px-5 mt-4 animate-fade-up [animation-delay:60ms] opacity-0">
         <UnlockGate section="forecast" title="Прогноз" price="15 000 ₸">
-          <div className="rounded-4xl bg-white shadow-soft p-6">
+          <div className="rounded-4xl bg-glass shadow-soft p-6">
             <p className="text-sm leading-relaxed text-ink-soft mb-4">
               Введите дату рождения и день, на который хотите узнать прогноз.
             </p>
@@ -89,12 +89,12 @@ export default function ForecastPage() {
                 type="number"
                 value={targetYear}
                 onChange={(e) => setTargetYear(Number(e.target.value))}
-                className="rounded-2xl border border-black/10 bg-cream px-2 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
+                className="rounded-2xl border border-[#e2d3b5]/30 bg-black/40 px-2 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
               />
               <select
                 value={targetMonth}
                 onChange={(e) => setTargetMonth(Number(e.target.value))}
-                className="rounded-2xl border border-black/10 bg-cream px-1 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
+                className="rounded-2xl border border-[#e2d3b5]/30 bg-black/40 px-1 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
               >
                 {MONTH_NAMES.map((m, i) => (
                   <option key={i} value={i + 1}>
@@ -108,7 +108,7 @@ export default function ForecastPage() {
                 max={31}
                 value={targetDay}
                 onChange={(e) => setTargetDay(Number(e.target.value))}
-                className="rounded-2xl border border-black/10 bg-cream px-2 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
+                className="rounded-2xl border border-[#e2d3b5]/30 bg-black/40 px-2 py-3 text-sm text-ink text-center outline-none focus:border-beige-dark"
               />
             </div>
 
@@ -116,7 +116,7 @@ export default function ForecastPage() {
               type="button"
               disabled={!parsedBirth}
               onClick={handleCalculate}
-              className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark px-6 py-4 text-base font-semibold text-white pulse-glow disabled:opacity-40"
+              className="tap-scale mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-beige-dark shine px-6 py-4 text-base font-semibold text-on-gold pulse-glow disabled:opacity-60"
             >
               <Sparkles className="w-5 h-5" strokeWidth={2} />
               Рассчитать прогноз
@@ -126,8 +126,8 @@ export default function ForecastPage() {
           {result && (
             <>
               <div className="mt-6">
-                <h2 className="text-lg font-semibold text-ink mb-3">Ваши персональные арканы</h2>
-                <div className="rounded-4xl bg-white shadow-soft p-5 flex justify-around">
+                <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">Ваши персональные арканы</h2>
+                <div className="rounded-4xl bg-glass shadow-soft p-5 flex justify-around">
                   <div className="flex flex-col items-center gap-1.5">
                     <NumberBadge
                       value={result.personalYearArcana}
@@ -168,11 +168,11 @@ export default function ForecastPage() {
               </div>
 
               <div className="mt-6">
-                <h2 className="text-lg font-semibold text-ink mb-3">График жизненной энергии</h2>
-                <div className="rounded-4xl bg-white shadow-soft p-5">
+                <h2 className="font-serif text-[24px] leading-tight font-semibold text-ink mb-3">График жизненной энергии</h2>
+                <div className="rounded-4xl bg-glass shadow-soft p-5">
                   <EnergyGraphChart digits={energyDigits} startAge={energyStartAge} onSelectValue={setGraphValue} />
                   {graphLevel && (
-                    <div className="mt-3 rounded-3xl bg-cream p-4">
+                    <div className="mt-3 rounded-3xl bg-black/30 p-4 shadow-[inset_0_0_0_1px_rgba(226,211,181,.12)]">
                       <p className="text-sm font-semibold text-ink">
                         {graphLevel.value} · {graphLevel.title}
                       </p>
